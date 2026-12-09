@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central Design — Chico Ferreira</title>
+  <meta name="description" content="Ferramentas internas com IA da Voa Health: aprovador de peças e gerador de newsletter. Estudo de caso de Chico Ferreira.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Vina+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo special">Chico Ferreira</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu <span class="burger" aria-hidden="true"></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html" aria-current="page">Trabalhos</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="experimentos.html">Experimentos</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main class="case">
+
+    <section class="case-top">
+      <a href="index.html" class="back">← Todos os projetos</a>
+      <h1 class="case-title special">Central Design</h1>
+      <p class="lead">
+        Ferramentas internas que criei com o Claude para a Voa Health.
+        <strong>Transformei tarefas de design do dia a dia em ferramentas</strong>
+        que o time usa sem depender de mim, como o aprovador de peças e o gerador de newsletter.
+      </p>
+      <dl class="meta">
+        <div><dt>Papel</dt><dd>Designer, conceito, UX e construção com IA</dd></div>
+        <div><dt>Empresa</dt><dd>Voa Health</dd></div>
+        <div><dt>Ano</dt><dd>2026</dd></div>
+        <div><dt>Serviços</dt><dd>Ferramentas internas, UX, UI, prototipação com Claude</dd></div>
+      </dl>
+      <div class="notes">
+        <p><span class="status">Ferramentas internas da Voa Health, 2026.</span></p>
+        <p><svg class="lock" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="1.5"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2"/></svg> Ferramentas e peças pertencem à Voa Health e aparecem aqui apenas para fins de portfólio.</p>
+      </div>
+      <div class="cover full case-cover bg-gen">
+        <img src="assets/central-design-capa.jpg" alt="Gerador da newsletter Voa News e aprovador de peças da Black da Voa">
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>O projeto</h2>
+      <div class="body">
+        <p>A ideia era sistematizar o maior número possível de tarefas numa Central Design: um lugar com ferramentas para criar assinaturas de e-mail, consultar o brandbook e produzir peças internas sem que cada pedido passasse por mim.</p>
+        <p>Duas dessas ferramentas mostram bem o raciocínio: o aprovador de peças e o gerador da newsletter.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>A dor</h2>
+      <div class="body">
+        <p class="quote special">Fazer peças ficou fácil. Organizar, não.</p>
+        <p>Com o Claude, desdobrar uma campanha leva minutos: muitas peças em pouco tempo. O problema passou a ser outro. Quem pediu as peças precisava de um lugar para ver tudo, comentar, pedir ajustes e levar o material para outros setores.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>O aprovador</h2>
+      <div class="body">
+        <p class="quote special">Até 70 peças por campanha.</p>
+        <p>Juntei todo o trabalho de uma campanha numa página só, organizada para quem aprova. Cada campanha tinha de 5 a 7 seções, com 6 ou 7 peças cada: algo entre 60 e 70 peças para revisar num só lugar.</p>
+        <ol class="steps">
+          <li>Peças separadas por seções, como oferta, documentos e telas do Charcot.</li>
+          <li>Legendas e textos de anúncio com botão de copiar.</li>
+          <li>Aprovar ou não aprovar cada peça, mostrando quem aprovou.</li>
+          <li>Comentários e uma fila de ajustes, com o status de cada pedido.</li>
+          <li>Download dos arquivos e play nas peças em vídeo.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="media wide bg-gen">
+      <video src="assets/aprovador.mp4" controls muted autoplay loop playsinline preload="metadata"></video>
+    </div>
+    <p class="media-caption">O aprovador com as peças da Black da Voa: aprovação, comentários e ajustes.</p>
+
+    <section class="section">
+      <h2>A newsletter</h2>
+      <div class="body">
+        <p>Toda semana eu montava a Voa News, e cada edição levava até 1 hora: pensar os chapéus, os banners, a assinatura e todo o resto. Criei um gerador para isso: a pessoa cola o link do Google Docs da edição, e a ferramenta lê o número, os chapéus, os temas e o tempo de leitura.</p>
+        <p>A partir daí, ela gera o header com o número da edição e deixa escolher chapéus, banners, assinatura e stories, tudo já linkado, até o botão “Gerar newsletter”.</p>
+      </div>
+    </section>
+
+    <div class="media wide bg-gen">
+      <video src="assets/newsletter.mp4" controls muted autoplay loop playsinline preload="metadata"></video>
+    </div>
+    <p class="media-caption">O gerador da Voa News, do link do Google Docs à newsletter pronta.</p>
+
+    <section class="section">
+      <h2>Resultado</h2>
+      <div class="body">
+        <p class="quote special">A newsletter saiu da minha mesa.</p>
+        <p>Com o gerador, a pessoa de conteúdo passou a fazer a newsletter sozinha. Aquela até 1 hora por semana que eu gastava montando a Voa News deixou de existir, e o caminho entre o texto pronto e a edição publicada ficou bem mais curto.</p>
+      </div>
+    </section>
+
+    <a class="next" href="black-da-voa.html">
+      <small>Próximo projeto</small>
+      <span class="special">Black da Voa <span>→</span></span>
+    </a>
+
+  </main>
+
+  <footer class="site-footer case-foot">
+    <span>© 2026 Chico Ferreira</span>
+    <a href="index.html">Todos os projetos</a>
+  </footer>
+
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('nav');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    // Respeita quem prefere menos movimento: o vídeo não roda sozinho
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('video').forEach(v => { v.autoplay = false; v.pause(); });
+    }
+  </script>
+</body>
+</html>

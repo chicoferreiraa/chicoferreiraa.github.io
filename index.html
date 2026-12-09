@@ -3,16 +3,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chico Ferreira</title>
-  <style>
-    body { margin:0; height:100vh; display:grid; place-items:center;
-           font-family:system-ui, sans-serif; background:#111; color:#fff; }
-    h1 { font-size:4rem; opacity:0; animation:sobe 1s ease-out forwards; }
-    @keyframes sobe { from { opacity:0; transform:translateY(30px); }
-                      to   { opacity:1; transform:none; } }
-  </style>
+  <title>Chico Ferreira — Portfólio</title>
+  <meta name="claude:search" content="Site de portfólio de designer com lista de projetos em capas grandes e páginas de estudo de caso. A pessoa clica na capa de um projeto e lê o case com papel, empresa, ano, serviços, seções e vídeo. Visual em fundo bege claro com texto preto e capas nas cores das marcas.">
+  <meta name="description" content="Portfólio de Chico Ferreira, designer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Vina+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Olá, sou o Chico 👋</h1>
+
+  <section class="hero" aria-label="Chico Ferreira, designer">
+  <header class="site-header hero-head">
+    <a href="index.html" class="logo special" aria-label="Chico Ferreira, Growth Designer — início">Growth Designer</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu <span class="burger" aria-hidden="true"></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html" aria-current="page">Trabalhos</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="experimentos.html">Experimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+    <div class="hero-center">
+    <div class="photo-stack">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track special">
+          <span>Chico Ferreira</span><span>Chico Ferreira</span><span>Chico Ferreira</span><span>Chico Ferreira</span>
+        </div>
+      </div>
+      <img class="p p1" src="assets/foto.jpg" alt="" aria-hidden="true">
+      <img class="p p2" src="assets/foto.jpg" alt="" aria-hidden="true">
+      <img class="p p3" src="assets/foto.jpg" alt="Foto de Chico Ferreira">
+    </div>
+    <p class="hero-line">Projeto produtos a partir de pesquisa e uso IA para ir mais rápido, sem abrir mão da qualidade.</p>
+    </div>
+  </section>
+
+  <main class="projects">
+    <!-- 01 · Central Design -->
+    <a class="project-card" href="central-design.html">
+      <div class="card-head">
+        <span class="num">01</span>
+        <h2 class="name special">Central Design</h2>
+        <span class="status">Finalizado</span>
+        <span class="role label">Designer · ferramentas com IA</span>
+      </div>
+      <div class="cover full bg-gen">
+        <img src="assets/central-design-capa.jpg" alt="Gerador da newsletter Voa News e aprovador de peças">
+      </div>
+      <div class="card-foot">
+        <p>Ferramentas internas criadas com o Claude: um aprovador para até 70 peças por campanha e uma newsletter que levava até 1 hora e <strong>passou a ser feita pelo time de conteúdo</strong>.</p>
+        <span class="cta">Veja o estudo de caso <span>→</span></span>
+      </div>
+    </a>
+
+    <!-- 02 · Black da Voa -->
+    <a class="project-card" href="black-da-voa.html">
+      <div class="card-head">
+        <span class="num">02</span>
+        <h2 class="name special">Black da Voa</h2>
+        <span class="status">Finalizado</span>
+        <span class="role label">Designer · conceito e interação</span>
+      </div>
+      <div class="cover full bg-black">
+        <img src="assets/bf-capa.jpg" alt="LP da Black Friday da Voa no computador e no celular">
+      </div>
+      <div class="card-foot">
+        <p>Uma Black Friday em que o produto aparece funcionando enquanto você rola a página. Os microfones de brinde <strong>esgotaram nos primeiros dias</strong>.</p>
+        <span class="cta">Veja o estudo de caso <span>→</span></span>
+      </div>
+    </a>
+
+    <!-- 03 · Natal no iFood -->
+    <a class="project-card" href="natal-ifood.html">
+      <div class="card-head">
+        <span class="num">03</span>
+        <h2 class="name special">Natal no iFood</h2>
+        <span class="status">Finalizado</span>
+        <span class="role label">Designer · UI, motion e fluxo</span>
+      </div>
+      <div class="cover full">
+        <img src="assets/natal-ifood-capa.jpg" alt="Telas da LP da Coca-Cola e do quiz da Seara dentro do app do iFood">
+      </div>
+      <div class="card-foot">
+        <p>Coca-Cola e Seara no Natal do iFood: uma página secreta com som e animação, e um quiz que fez <strong>as buscas pela marca dispararem no app</strong>.</p>
+        <span class="cta">Veja o estudo de caso <span>→</span></span>
+      </div>
+    </a>
+
+    <!-- 04 · Biblioteca iFood -->
+    <a class="project-card" href="biblioteca-ifood.html">
+      <div class="card-head">
+        <span class="num">04</span>
+        <h2 class="name special">Biblioteca iFood</h2>
+        <span class="status">Finalizado</span>
+        <span class="role label">Designer · design system</span>
+      </div>
+      <div class="cover full">
+        <img src="assets/biblioteca-capa.jpg" alt="Painel de propriedades no Figma e o mesmo banner em três formatos">
+      </div>
+      <div class="card-foot">
+        <p>Uma biblioteca no Figma em que o mesmo banner <strong>muda de formato, cor e elementos em poucos cliques</strong>, direto na peça.</p>
+        <span class="cta">Veja o estudo de caso <span>→</span></span>
+      </div>
+    </a>
+
+    <!-- 05 · Voa Gen -->
+    <a class="project-card" href="voa-gen.html">
+      <div class="card-head">
+        <span class="num">05</span>
+        <h2 class="name special">Voa Gen</h2>
+        <span class="status">Finalizado</span>
+        <span class="role label">Designer · identidade e LP</span>
+      </div>
+      <div class="cover full bg-gen">
+        <img src="assets/voagen-capa.jpg" alt="LP da Voa Gen no computador e no celular, com o resultado de 96,97% no ENAMED">
+      </div>
+      <div class="card-foot">
+        <p>Identidade visual e LP de lançamento feitas em prazo curto. Um lançamento que parecia morno chegou a <strong>cerca de 40 cadastros por dia</strong>.</p>
+        <span class="cta">Veja o estudo de caso <span>→</span></span>
+      </div>
+    </a>
+
+    <!-- 06 · Rebranding Voa -->
+    <a class="project-card" href="rebranding-voa.html">
+      <div class="card-head">
+        <span class="num">06</span>
+        <h2 class="name special">Rebranding Voa</h2>
+        <span class="status">Finalizado</span>
+        <span class="role label">Designer · identidade visual</span>
+      </div>
+      <div class="cover full">
+        <img src="assets/rebranding-capa.jpg" alt="Novo logo da Voa em branco sobre roxo">
+      </div>
+      <div class="card-foot">
+        <p>Novo logo e identidade criados do zero, com o logo virando o grafismo da marca. Lançada em todos os canais, com <strong>aprovação absoluta</strong> dentro da empresa.</p>
+        <span class="cta">Veja o estudo de caso <span>→</span></span>
+      </div>
+    </a>
+
+  </main>
+
+  <section class="contact-band" id="contato">
+    <canvas class="trail" aria-hidden="true"></canvas>
+    <div class="contact-page">
+    <div>
+      <h1 class="connect special" aria-label="Let's connect!">
+        <span class="l1">Let's</span>
+        <span class="l2">Connect!</span>
+      </h1>
+
+      <div class="channels">
+        <div class="row">
+          <span class="label">E-mail</span>
+          <span class="value" id="email">ferreirajunior_@outlook.com</span>
+          <button class="pill" id="copy-btn" type="button">Copiar</button>
+        </div>
+        <div class="row">
+          <span class="label">LinkedIn</span>
+          <span class="value">linkedin.com/in/franciscofj</span>
+          <a class="pill" href="https://www.linkedin.com/in/franciscofj/" target="_blank" rel="noopener">Abrir ↗</a>
+        </div>
+        <div class="row">
+          <span class="label">Currículo</span>
+          <span class="value">PDF, 2 páginas</span>
+          <a class="pill" href="assets/curriculo-chico-ferreira.pdf" download="Curriculo Chico Ferreira.pdf">Baixar ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="contact-foot">
+      <span class="label">Disponível para novos projetos</span>
+      <span class="hint">Passe o mouse pela página antes de ir.</span>
+      <span class="label copy">© 2026</span>
+    </footer>
+    </div>
+  </section>
+
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('nav');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
+  </script>
+  <script>
+  {
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', async () => {
+      const el = document.getElementById('email');
+      try { await navigator.clipboard.writeText(el.textContent); copyBtn.textContent = 'Copiado'; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = 'Selecionado'; }
+      setTimeout(() => { copyBtn.textContent = 'Copiar'; }, 1800);
+    });
+
+    // Rastro de tinta que segue o mouse dentro da faixa vermelha
+    const band = document.getElementById('contato');
+    const cv = band.querySelector('.trail');
+    const ctx = cv.getContext('2d');
+    const pts = [];
+    function size() {
+      const d = window.devicePixelRatio || 1;
+      cv.width = band.clientWidth * d; cv.height = band.clientHeight * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    size(); new ResizeObserver(size).observe(band);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      band.addEventListener('pointermove', e => {
+        const r = band.getBoundingClientRect();
+        pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+      });
+      (function draw() {
+        const now = performance.now();
+        while (pts.length && now - pts[0].t > 700) pts.shift();
+        ctx.clearRect(0, 0, band.clientWidth, band.clientHeight);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.filter = 'blur(6px)';
+        for (let k = 1; k < pts.length; k++) {
+          const a = pts[k - 1], b = pts[k], life = 1 - (now - b.t) / 700;
+          ctx.strokeStyle = `rgba(237,234,226,${0.85 * life})`;
+          ctx.lineWidth = 4 + 26 * life;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+        requestAnimationFrame(draw);
+      })();
+    }
+  }
+  </script>
 </body>
-</html>      
+</html>

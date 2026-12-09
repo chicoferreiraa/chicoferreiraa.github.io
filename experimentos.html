@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experimentos — Chico Ferreira</title>
+  <meta name="description" content="Experimentos de Chico Ferreira: experimentos com IA generativa, motion e peças.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Vina+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pg-intro { padding: 24px var(--pad) 72px; max-width: calc(1100px + 2 * var(--pad) + var(--menu-space)); padding-right: calc(var(--pad) + var(--menu-space)); }
+    .pg-title { font-size: clamp(4.5rem, 13vw, 11rem); }
+    .pg-lead { font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.45; max-width: 40ch; margin-top: 24px; }
+
+    .theme { padding: 56px 0 72px; border-top: 1px solid var(--line); }
+    .theme-head {
+      display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap;
+      padding: 0 var(--pad); margin-bottom: 28px;
+    }
+    .theme-head h2 { font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; }
+    .theme-head p { color: var(--muted); max-width: 46ch; margin-top: 8px; }
+    .arrows { display: flex; gap: 10px; }
+    .arrow {
+      width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #000; background: none; color: #000;
+      font: 700 1.125rem/1 "DM Sans", sans-serif; cursor: pointer; transition: background .2s, color .2s;
+    }
+    .arrow:hover, .arrow:focus-visible { background: #000; color: var(--bg); }
+    .arrow:disabled { opacity: .3; cursor: default; background: none; color: #000; }
+
+    /* Carrossel: rolagem lateral com encaixe */
+    .track {
+      display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 4px var(--pad) 12px; scroll-padding-left: var(--pad);
+      scrollbar-width: none;
+    }
+    .track::-webkit-scrollbar { display: none; }
+    .item { flex: 0 0 auto; width: clamp(240px, 30vw, 420px); scroll-snap-align: start; min-width: 0; }
+    .item .frame { aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: #E2DCCB; display: grid; place-items: center; }
+    .item.wide { width: clamp(300px, 46vw, 680px); }
+    .item.wide .frame { aspect-ratio: 16 / 10; }
+    .item.square .frame { aspect-ratio: 1; }
+    .item.square { width: clamp(240px, 28vw, 400px); }
+    .item.poster .frame { aspect-ratio: 1 / 1.414; }
+    .item.poster { width: clamp(200px, 20vw, 290px); }
+    .item .frame img, .item .frame video { width: 100%; height: 100%; object-fit: cover; }
+    .item .empty {
+      width: 100%; height: 100%; display: grid; place-items: center; text-align: center;
+      background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(0,0,0,.05) 14px 15px);
+      color: var(--muted); font-size: .875rem;
+    }
+    .item h3 { font-weight: 700; font-size: 1rem; margin-top: 14px; }
+    .item p { color: var(--muted); font-size: .9375rem; }
+    .sample-note { padding: 0 var(--pad); margin-top: 8px; font-size: .8125rem; color: var(--muted); }
+
+    @media (max-width: 720px) {
+      .pg-intro { padding-right: var(--pad); }
+      .item { width: 78vw; }
+      .item.wide { width: 86vw; }
+      .arrows { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo special">Chico Ferreira</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu <span class="burger" aria-hidden="true"></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html">Trabalhos</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="experimentos.html" aria-current="page">Experimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="pg-intro">
+    <h1 class="pg-title special">Experimentos</h1>
+    <p class="pg-lead">Experimentos, testes e peças que não viraram case, mas mostram como eu penso e crio.</p>
+  </section>
+
+  <main id="themes"></main>
+
+  <section class="contact-band" id="contato">
+    <canvas class="trail" aria-hidden="true"></canvas>
+    <div class="contact-page">
+    <div>
+      <h1 class="connect special" aria-label="Let's connect!">
+        <span class="l1">Let's</span>
+        <span class="l2">Connect!</span>
+      </h1>
+
+      <div class="channels">
+        <div class="row">
+          <span class="label">E-mail</span>
+          <span class="value" id="email">ferreirajunior_@outlook.com</span>
+          <button class="pill" id="copy-btn" type="button">Copiar</button>
+        </div>
+        <div class="row">
+          <span class="label">LinkedIn</span>
+          <span class="value">linkedin.com/in/franciscofj</span>
+          <a class="pill" href="https://www.linkedin.com/in/franciscofj/" target="_blank" rel="noopener">Abrir ↗</a>
+        </div>
+        <div class="row">
+          <span class="label">Currículo</span>
+          <span class="value">PDF, 2 páginas</span>
+          <a class="pill" href="assets/curriculo-chico-ferreira.pdf" download="Curriculo Chico Ferreira.pdf">Baixar ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="contact-foot">
+      <span class="label">Disponível para novos projetos</span>
+      <span class="hint">Passe o mouse pela página antes de ir.</span>
+      <span class="label copy">© 2026</span>
+    </footer>
+    </div>
+  </section>
+
+  <script>
+  {
+    const btn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('nav');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+
+    // Conteúdo do Playground: é só preencher cada lista.
+    // src: caminho da imagem ou do vídeo (.mp4) · title: nome · meta: projeto · ano · ferramenta · wide: true para formato horizontal
+    const IA = (n, title, wide = true) => ({ src: `assets/playground/ia-voa-${n}.jpg`, title, meta: 'Voa Health · 2026 · IA generativa', wide });
+    const PC = (src, title, meta) => ({ src: `assets/playground/${src}.jpg`, title, meta, square: true });
+    const THEMES = [
+      { id: 'ia', title: 'IA generativa', desc: 'Fotos geradas com IA para a Voa Health, sempre com o roxo da marca nas roupas, para campanhas e peças.', items: [
+        IA(1, 'Médico analisando o atendimento'),
+        IA(2, 'Leitura do resumo da consulta', false),
+        IA(3, 'Jovens médicos'),
+        IA(4, 'Fim de plantão'),
+        IA(5, 'Médica no consultório'),
+        IA(6, 'Médica e paciente'),
+      ] },
+      { id: 'motion', title: 'Motion', desc: 'Animações de marca, peças e campanhas.', items: [] },
+      { id: 'pecas', title: 'Peças', desc: 'Social, pôsteres e campanhas para marcas e artistas.', items: [
+        PC('rosalia-2', 'Mariposas, pôster', 'Rosalía'),
+        PC('rosalia-1', 'Mariposas, tipográfico', 'Rosalía'),
+        { src: 'assets/playground/anitta-poster.jpg', title: 'Pôster', meta: 'Anitta', poster: true },
+        PC('natura-kaiak', 'Kaiak Oceano', 'Natura · Social Selling'),
+        PC('natura-humor-faces', 'Humor + Faces', 'Natura · Social Selling'),
+        PC('natura-tododia', 'Tododia Acerola e Hibisco', 'Natura · Social Selling'),
+        PC('natura-chronos', 'Sistema Chronos', 'Natura · Social Selling'),
+        PC('preserv-2', '8 de março, #SejaLivre', 'Preserv · Multisolution'),
+        PC('preserv-1', 'Quem disse que a minha idade me impede?', 'Preserv · Multisolution'),
+        PC('roldao-agua', 'Dia Mundial da Água', 'Roldão Atacadista · Multisolution'),
+        PC('roldao-tomate', 'Oferta do dia', 'Roldão Atacadista · Multisolution'),
+        PC('claudia-leitte-1', 'Com um giz eu fiz dois riscos', 'Claudia Leitte · Agência AE'),
+        PC('claudia-leitte-2', 'Ouça no Spotify', 'Claudia Leitte · Agência AE'),
+        PC('olivier-anquier-1', 'Cozinhando macarrão', 'Olivier Anquier · Agência AE'),
+        PC('olivier-anquier-2', 'Receita de família', 'Olivier Anquier · Agência AE'),
+      ] },
+    ].filter(t => t.items.length); // temas sem material ainda ficam de fora
+    const SLOTS = 5; // espaços vazios mostrados enquanto o material não chega
+
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const media = it => /\.(mp4|webm)$/i.test(it.src)
+      ? `<video src="${esc(it.src)}" muted loop playsinline preload="metadata"></video>`
+      : `<img src="${esc(it.src)}" alt="${esc(it.title || '')}" loading="lazy">`;
+
+    document.getElementById('themes').innerHTML = THEMES.map(t => {
+      const filled = t.items.map(it => `
+        <article class="item${it.wide ? ' wide' : ''}${it.square ? ' square' : ''}${it.poster ? ' poster' : ''}">
+          <div class="frame">${media(it)}</div>
+          <h3>${esc(it.title || '')}</h3>
+          <p>${esc(it.meta || '')}</p>
+        </article>`).join('');
+      const empty = t.items.length ? '' : Array.from({ length: SLOTS }, (_, k) => `
+        <article class="item">
+          <div class="frame"><div class="empty">Espaço ${String(k + 1).padStart(2, '0')}<br>aguardando material</div></div>
+          <h3>Título do item</h3>
+          <p>Projeto · ano · ferramenta</p>
+        </article>`).join('');
+      return `
+      <section class="theme" id="${t.id}" aria-label="${esc(t.title)}">
+        <div class="theme-head">
+          <div><h2>${esc(t.title)}</h2><p>${esc(t.desc)}</p></div>
+          <div class="arrows">
+            <button class="arrow arrow-prev" type="button" aria-label="Anterior">←</button>
+            <button class="arrow arrow-next" type="button" aria-label="Próximo">→</button>
+          </div>
+        </div>
+        <div class="track" tabindex="0" aria-label="Carrossel de ${esc(t.title)}">${filled}${empty}</div>
+        ${t.items.length ? '' : '<p class="sample-note">Espaços de exemplo: o material entra aqui.</p>'}
+      </section>`;
+    }).join('');
+
+    // Setas, teclado e estado dos botões
+    document.querySelectorAll('.theme').forEach(sec => {
+      const track = sec.querySelector('.track');
+      const prev = sec.querySelector(".arrow-prev"), next = sec.querySelector(".arrow-next");
+      const step = dir => {
+        const item = track.querySelector('.item');
+        const w = item ? item.getBoundingClientRect().width + 20 : 300;
+        track.scrollBy({ left: dir * w, behavior: 'smooth' });
+      };
+      const update = () => {
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      };
+      prev.addEventListener('click', () => step(-1));
+      next.addEventListener('click', () => step(1));
+      track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      new ResizeObserver(update).observe(track); update();
+    });
+
+    // Vídeos tocam sozinhos, sem som, só quando aparecem na tela
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vio = new IntersectionObserver(list => list.forEach(en => {
+      if (reduceMotion) return;
+      en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause();
+    }), { threshold: 0.4 });
+    document.querySelectorAll('.item video').forEach(v => vio.observe(v));
+
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', async () => {
+      const el = document.getElementById('email');
+      try { await navigator.clipboard.writeText(el.textContent); copyBtn.textContent = 'Copiado'; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = 'Selecionado'; }
+      setTimeout(() => { copyBtn.textContent = 'Copiar'; }, 1800);
+    });
+
+    // Rastro de tinta que segue o mouse dentro da faixa vermelha
+    const band = document.getElementById('contato');
+    const cv = band.querySelector('.trail');
+    const ctx = cv.getContext('2d');
+    const pts = [];
+    function size() {
+      const d = window.devicePixelRatio || 1;
+      cv.width = band.clientWidth * d; cv.height = band.clientHeight * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    size(); new ResizeObserver(size).observe(band);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      band.addEventListener('pointermove', e => {
+        const r = band.getBoundingClientRect();
+        pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+      });
+      (function draw() {
+        const now = performance.now();
+        while (pts.length && now - pts[0].t > 700) pts.shift();
+        ctx.clearRect(0, 0, band.clientWidth, band.clientHeight);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.filter = 'blur(6px)';
+        for (let k = 1; k < pts.length; k++) {
+          const a = pts[k - 1], b = pts[k], life = 1 - (now - b.t) / 700;
+          ctx.strokeStyle = `rgba(237,234,226,${0.85 * life})`;
+          ctx.lineWidth = 4 + 26 * life;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+        requestAnimationFrame(draw);
+      })();
+    }
+  }
+  </script>
+</body>
+</html>

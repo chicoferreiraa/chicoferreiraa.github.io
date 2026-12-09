@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — Chico Ferreira</title>
+  <meta name="description" content="Sobre Chico Ferreira, growth designer: trajetória de 2017 até hoje, de agências à Natura, iFood e Voa Health.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Vina+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Abertura */
+    .about-intro { padding: 24px var(--pad) 96px; max-width: calc(1100px + 2 * var(--pad) + var(--menu-space)); padding-right: calc(var(--pad) + var(--menu-space)); }
+    .about-title { font-size: clamp(4.5rem, 13vw, 11rem); }
+    .about-lead { font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.45; max-width: 36ch; margin-top: 28px; }
+    .about-lead + .about-lead { font-size: 1.0625rem; max-width: 58ch; color: var(--muted); margin-top: 20px; }
+
+    .about-cta { margin-top: 32px; }
+    .pill-dark { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #000; color: #EDEAE2;
+      font: 700 .8125rem/1 "DM Sans", sans-serif; text-transform: uppercase; letter-spacing: .1em; transition: background .2s; }
+    .pill-dark:hover, .pill-dark:focus-visible { background: #F80615; }
+    /* Linha do tempo: nome da empresa fixo à esquerda, que rola para a próxima */
+    .timeline {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding: 0 var(--pad); border-top: 1px solid var(--line);
+    }
+    .tl-sticky {
+      position: sticky; top: 0; height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid var(--line); padding-right: 32px;
+    }
+    .tl-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 16px; }
+    .tl-name {
+      font-size: clamp(3.5rem, 7vw, 8rem); line-height: 0.9;
+      position: relative; overflow: hidden; padding-bottom: 0.04em;
+    }
+    .tl-name span { display: block; transition: opacity .28s ease, transform .38s cubic-bezier(.2,.8,.2,1); }
+    .tl-name.leave span { opacity: 0; transform: translateY(-18px); }
+    .tl-name.enter span { opacity: 0; transform: translateY(22px); transition: none; }
+    .job { transition: opacity .35s ease; }
+    .job:not(.active) { opacity: .38; }
+    .tl-count { margin-top: 20px; font-size: 0.8125rem; color: var(--muted); }
+
+    .tl-jobs { padding-left: clamp(24px, 4vw, 64px); }
+    .job { min-height: 46vh; padding: 6vh 0 5vh; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; align-content: center; gap: clamp(20px, 3vw, 36px); border-bottom: 1px solid var(--line); }
+    .job:last-child { border-bottom: 0; }
+    .job-co { display: none; }
+    .job-role { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.875rem; }
+    .job-meta { color: var(--muted); font-size: 0.9375rem; margin-top: 6px; }
+    .job-list { list-style: none; display: grid; gap: 8px; margin-top: 14px; max-width: 52ch; }
+    .job-list li { padding-left: 18px; position: relative; font-size: 1rem; }
+    .job-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1.5px; background: currentColor; }
+
+    /* Cartão com o logo da empresa (moldura vermelha, reto) */
+    .logo-card {
+      position: relative; width: clamp(96px, 9vw, 132px); aspect-ratio: 1;
+      background: #fff; border: 0;
+      box-shadow: 0 14px 30px rgba(0,0,0,.12);
+      display: grid; place-items: center; overflow: hidden;
+      opacity: 0; transform: translateY(30px) rotate(var(--r, -3deg));
+      transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1);
+    }
+    .logo-card.l { --r: 0deg; }
+    .logo-card.r { --r: 0deg; }
+    .job.seen .logo-card { opacity: 1; transform: rotate(var(--r)); }
+    .logo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+    .logo-fallback { font-size: 1.375rem; overflow-wrap: anywhere; max-width: 100%; text-align: center; padding: 12px; line-height: .95; color: #F80615; }
+
+    /* Faixa vermelha com borda rasgada */
+    .torn { position: relative; background: #F80615; color: #EDEAE2; padding: 120px var(--pad) 40px; margin-top: 40px; overflow: hidden; }
+    .torn svg { position: absolute; left: 0; width: 100%; height: 60px; display: block; }
+    .torn svg.top { top: -1px; }
+    .torn svg.bot { bottom: -1px; transform: scaleY(-1); }
+    .torn-text { font-size: clamp(5rem, 17vw, 16rem); line-height: .85; }
+    .torn-sub { margin-top: 24px; font-size: clamp(1.0625rem, 1.6vw, 1.375rem); max-width: 40ch; }
+
+    @media (max-width: 820px) {
+      .timeline { grid-template-columns: 1fr; }
+      .tl-sticky { height: auto; top: 0; z-index: 5; background: var(--bg); border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 0; }
+      .tl-name { font-size: clamp(2.5rem, 11vw, 4rem); }
+      .tl-sticky { padding-top: 76px; }
+      .tl-label, .tl-count { display: none; }
+      .tl-jobs { padding-left: 0; }
+      .job { min-height: 0; padding: 36px 0; grid-template-columns: 1fr; gap: 18px; }
+      .logo-card.r { margin-right: 4%; }
+      .about-intro { padding-right: var(--pad); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .logo-card { opacity: 1; transform: rotate(var(--r)); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo special">Chico Ferreira</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu <span class="burger" aria-hidden="true"></span></button>
+    <nav class="nav" id="nav">
+      <a href="index.html">Trabalhos</a>
+      <a href="sobre.html" aria-current="page">Sobre</a>
+      <a href="experimentos.html">Experimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="about-intro">
+    <h1 class="about-title special">Sobre</h1>
+    <p class="about-lead">Projeto produtos a partir de pesquisa e uso IA para ir mais rápido, sem abrir mão da qualidade.</p>
+    <p class="about-lead">Sou designer desde 2017. Comecei em agências, como designer e diretor de arte, criando campanhas, KVs e motion. Depois passei pela Natura, pelo iFood e pela Voa Health, onde fui do design gráfico às LPs, aos design systems e às ferramentas internas construídas com IA.</p>
+    <p class="about-cta"><a class="pill-dark" href="assets/curriculo-chico-ferreira.pdf" download="Curriculo Chico Ferreira.pdf">Baixar currículo (PDF) ↓</a></p>
+  </section>
+
+  <section class="timeline" aria-label="Experiência profissional">
+    <div class="tl-sticky" aria-hidden="true">
+      <p class="tl-label label">Experiência</p>
+      <div class="tl-name special" id="tl-name"></div>
+      <p class="tl-count" id="tl-count"></p>
+    </div>
+    <div class="tl-jobs">
+        <article class="job" data-co="Voa Health">
+          <figure class="logo-card l">
+            <span class="logo-fallback special">Voa Health</span>
+            <img src="assets/logos/voa-health.png" alt="Logo Voa Health" onerror="this.remove()">
+          </figure>
+          <div class="job-text">
+            <h3 class="job-co special">Voa Health</h3>
+            <p class="job-role">Designer sênior</p>
+            <p class="job-meta">nov. 2025 – dez. 2026 · 1 ano e 2 meses<br>São Paulo, Brasil · Remoto · Tempo integral</p>
+            <ul class="job-list"><li>Criação de agentes de IA para otimizar fluxos de trabalho, como um agente que gera fotos personalizadas alinhadas ao branding da marca</li><li>Criação de LPs</li><li>Automação de peças no Figma: assets e cores centralizados num design system para acelerar a criação de banners</li><li>Revitalização e expansão do brandbook, garantindo consistência e evolução da identidade visual</li><li>Apoio ao marketing com benchmarking, melhoria de processos e brainstorming criativo</li><li>Materiais impressos para eventos e campanhas</li><li>Banners e peças para produtos digitais: CRM, site e aplicativo</li><li>Motion design para comunicação e campanhas</li></ul>
+          </div>
+        </article>
+
+        <article class="job" data-co="iFood">
+          <figure class="logo-card r">
+            <span class="logo-fallback special">iFood</span>
+            <img src="assets/logos/ifood.png" alt="Logo iFood" onerror="this.remove()">
+          </figure>
+          <div class="job-text">
+            <h3 class="job-co special">iFood</h3>
+            <p class="job-role">Designer gráfico</p>
+            <p class="job-meta">jun. 2023 – out. 2025 · 2 anos e 5 meses<br>São Paulo, Brasil · Tempo integral</p>
+            <ul class="job-list"><li>LPs temáticas com som, interatividade e quizzes</li><li>Construção e manutenção do ecossistema de design system para banners e LPs</li><li>Apresentações com ideias estratégicas para a indústria</li><li>Ideias estratégicas para campanhas sazonais</li><li>Peças para eventos, CRM e social media</li><li>Edição de vídeo e motion design</li></ul>
+          </div>
+        </article>
+
+        <article class="job" data-co="Natura">
+          <figure class="logo-card l">
+            <span class="logo-fallback special">Natura</span>
+            <img src="assets/logos/natura.png" alt="Logo Natura" onerror="this.remove()">
+          </figure>
+          <div class="job-text">
+            <h3 class="job-co special">Natura</h3>
+            <p class="job-role">Designer gráfico sênior</p>
+            <p class="job-meta">dez. 2020 – jun. 2023 · 2 anos e 7 meses<br>São Paulo, Brasil · Tempo integral</p>
+            <ul class="job-list"><li>Criação, condução de ideias e brainstormings para Social Selling, com peças para as consultoras Natura: redes sociais e vídeos em motion que facilitam o entendimento das orientações</li><li>E-mails de CRM com foco no consumidor final</li><li>Banners para o site e posts do blog</li><li>Negociação e briefing com parceiros de conteúdo</li></ul>
+          </div>
+        </article>
+
+        <article class="job" data-co="Rojo">
+          <figure class="logo-card r">
+            <span class="logo-fallback special">Rojo</span>
+            <img src="assets/logos/rojo.png" alt="Logo Rojo Publicidade" onerror="this.remove()">
+          </figure>
+          <div class="job-text">
+            <h3 class="job-co special">Rojo Publicidade</h3>
+            <p class="job-role">Diretor de arte</p>
+            <p class="job-meta">out. 2019 – out. 2020 · 1 ano e 1 mês<br>São Paulo, Brasil · Tempo integral</p>
+            <ul class="job-list"><li>KVs e desdobramento de campanhas e eventos</li><li>Layouts para apresentações, materiais impressos para PDV e eventos</li><li>Peças para redes sociais, anúncios de display e displays responsivos</li><li>Animação em motion design</li><li>Conceitos visuais, brainstormings e análise de concorrentes e tendências</li><li>Definição e acompanhamento de cronogramas de campanhas</li></ul>
+          </div>
+        </article>
+
+        <article class="job" data-co="Multisolution">
+          <figure class="logo-card l">
+            <span class="logo-fallback special">Multisolution</span>
+            <img src="assets/logos/multisolution.png" alt="Logo Multisolution" onerror="this.remove()">
+          </figure>
+          <div class="job-text">
+            <h3 class="job-co special">Multisolution</h3>
+            <p class="job-role">Diretor de arte</p>
+            <p class="job-meta">nov. 2018 – set. 2019 · 11 meses<br>São Paulo e região · Tempo integral</p>
+            <ul class="job-list"><li>KVs e desdobramento de campanhas</li><li>Peças para redes sociais, anúncios de display e displays responsivos</li><li>Animação em motion design</li><li>Ideias, brainstormings e análise de concorrentes e tendências</li><li>Cronogramas de campanhas e projetos junto a tráfego, atendimento e mídia</li><li>Clientes: Acnase, Roldão Atacadista, Preserv, Sinustrat, entre outros</li></ul>
+          </div>
+        </article>
+
+        <article class="job" data-co="Marketing Educacional">
+          <figure class="logo-card r">
+            <span class="logo-fallback special">Marketing Educacional</span>
+            <img src="assets/logos/marketing-educacional.png" alt="Logo Ag. Marketing Educacional" onerror="this.remove()">
+          </figure>
+          <div class="job-text">
+            <h3 class="job-co special">Ag. Marketing Educacional</h3>
+            <p class="job-role">Diretor de arte</p>
+            <p class="job-meta">mar. 2018 – nov. 2018 · 9 meses<br>São Paulo e região · Tempo integral</p>
+            <ul class="job-list"><li>KVs e desdobramento de campanhas e eventos</li><li>Layouts para apresentações e materiais impressos</li><li>Peças para redes sociais, anúncios de display e motion design</li><li>Análise de branding e rebranding, concorrentes e tendências</li><li>Negociação e briefing com parceiros de conteúdo</li></ul>
+          </div>
+        </article>
+
+        <article class="job" data-co="Agência AE">
+          <figure class="logo-card l">
+            <span class="logo-fallback special">Agência AE</span>
+            <img src="assets/logos/agencia-ae.png" alt="Logo Agência AE" onerror="this.remove()">
+          </figure>
+          <div class="job-text">
+            <h3 class="job-co special">Agência AE</h3>
+            <p class="job-role">Designer gráfico</p>
+            <p class="job-meta">mai. 2017 – mar. 2018 · 11 meses<br>São Paulo · Tempo integral</p>
+            <ul class="job-list"><li>Layouts estratégicos para redes sociais</li><li>Posts estáticos e animações em motion design</li><li>Contas: Claudia Leitte, Olivier Anquier, Mariana Aydar, Lavitan, entre outros</li></ul>
+          </div>
+        </article>
+
+        <article class="job" data-co="LIVE Talentos">
+          <figure class="logo-card r">
+            <span class="logo-fallback special">LIVE Talentos</span>
+            <img src="assets/logos/live-talentos.png" alt="Logo LIVE Talentos" onerror="this.remove()">
+          </figure>
+          <div class="job-text">
+            <h3 class="job-co special">LIVE Talentos</h3>
+            <p class="job-role">Estagiário</p>
+            <p class="job-meta">jan. 2017 – mai. 2017 · 5 meses<br>São Paulo e região · Estágio</p>
+            <ul class="job-list"><li>Layouts para redes sociais: agenda do mês, aparições na TV, lyrics e vídeos</li><li>Artistas como Edson e Hudson e Paula Fernandes</li></ul>
+          </div>
+        </article>
+
+    </div>
+  </section>
+
+  <section class="contact-band" id="contato">
+    <canvas class="trail" aria-hidden="true"></canvas>
+    <div class="contact-page">
+    <div>
+      <h1 class="connect special" aria-label="Let's connect!">
+        <span class="l1">Let's</span>
+        <span class="l2">Connect!</span>
+      </h1>
+
+      <div class="channels">
+        <div class="row">
+          <span class="label">E-mail</span>
+          <span class="value" id="email">ferreirajunior_@outlook.com</span>
+          <button class="pill" id="copy-btn" type="button">Copiar</button>
+        </div>
+        <div class="row">
+          <span class="label">LinkedIn</span>
+          <span class="value">linkedin.com/in/franciscofj</span>
+          <a class="pill" href="https://www.linkedin.com/in/franciscofj/" target="_blank" rel="noopener">Abrir ↗</a>
+        </div>
+        <div class="row">
+          <span class="label">Currículo</span>
+          <span class="value">PDF, 2 páginas</span>
+          <a class="pill" href="assets/curriculo-chico-ferreira.pdf" download="Curriculo Chico Ferreira.pdf">Baixar ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="contact-foot">
+      <span class="label">Disponível para novos projetos</span>
+      <span class="hint">Passe o mouse pela página antes de ir.</span>
+      <span class="label copy">© 2026</span>
+    </footer>
+    </div>
+  </section>
+
+  <script>
+  {
+    const btn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('nav');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nameEl = document.getElementById('tl-name');
+    const countEl = document.getElementById('tl-count');
+    const jobs = [...document.querySelectorAll('.job')];
+    let current = -1, timer = null;
+
+    // Coloca o nome e reduz a fonte só se uma palavra longa não couber na coluna
+    function setName(text) {
+      nameEl.innerHTML = ''; nameEl.style.fontSize = '';
+      const sp = document.createElement('span'); sp.textContent = text; sp.style.width = 'max-content'; sp.style.maxWidth = '100%';
+      nameEl.appendChild(sp);
+      const longest = Math.max(...text.split(' ').map(w => w.length));
+      const probe = document.createElement('span'); probe.textContent = text.split(' ').find(w => w.length === longest);
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+      nameEl.appendChild(probe);
+      const ratio = nameEl.clientWidth / probe.getBoundingClientRect().width;
+      probe.remove();
+      if (ratio < 1) nameEl.style.fontSize = (parseFloat(getComputedStyle(nameEl).fontSize) * ratio * 0.98) + 'px';
+    }
+
+    function show(i) {
+      if (i === current) return;
+      current = i;
+      jobs.forEach((j, k) => j.classList.toggle('active', k === i));
+      countEl.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(jobs.length).padStart(2, '0');
+      const text = jobs[i].dataset.co;
+      if (reduce || !nameEl.firstChild) { setName(text); return; }
+      clearTimeout(timer);
+      nameEl.classList.remove('enter'); nameEl.classList.add('leave');
+      timer = setTimeout(() => {
+        setName(text);
+        nameEl.classList.remove('leave'); nameEl.classList.add('enter');
+        requestAnimationFrame(() => requestAnimationFrame(() => nameEl.classList.remove('enter')));
+      }, 200);
+    }
+
+    // A experiência ativa é a última cujo topo já passou de 45% da altura da tela
+    let ticking = false;
+    function pick() {
+      ticking = false;
+      const line = innerHeight * 0.45;
+      let idx = 0;
+      jobs.forEach((j, k) => { if (j.getBoundingClientRect().top <= line) idx = k; });
+      show(idx);
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(pick); } }, { passive: true });
+    addEventListener('resize', pick);
+    pick();
+
+    const io2 = new IntersectionObserver(list => list.forEach(en => { if (en.isIntersecting) en.target.classList.add('seen'); }), { rootMargin: '0px 0px -20% 0px' });
+    jobs.forEach(j => io2.observe(j));
+
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', async () => {
+      const el = document.getElementById('email');
+      try { await navigator.clipboard.writeText(el.textContent); copyBtn.textContent = 'Copiado'; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = 'Selecionado'; }
+      setTimeout(() => { copyBtn.textContent = 'Copiar'; }, 1800);
+    });
+
+    // Rastro de tinta que segue o mouse dentro da faixa vermelha
+    const band = document.getElementById('contato');
+    const cv = band.querySelector('.trail');
+    const ctx = cv.getContext('2d');
+    const pts = [];
+    function size() {
+      const d = window.devicePixelRatio || 1;
+      cv.width = band.clientWidth * d; cv.height = band.clientHeight * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    size(); new ResizeObserver(size).observe(band);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      band.addEventListener('pointermove', e => {
+        const r = band.getBoundingClientRect();
+        pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+      });
+      (function draw() {
+        const now = performance.now();
+        while (pts.length && now - pts[0].t > 700) pts.shift();
+        ctx.clearRect(0, 0, band.clientWidth, band.clientHeight);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.filter = 'blur(6px)';
+        for (let k = 1; k < pts.length; k++) {
+          const a = pts[k - 1], b = pts[k], life = 1 - (now - b.t) / 700;
+          ctx.strokeStyle = `rgba(237,234,226,${0.85 * life})`;
+          ctx.lineWidth = 4 + 26 * life;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+        requestAnimationFrame(draw);
+      })();
+    }
+  }
+  </script>
+</body>
+</html>
