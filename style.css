@@ -436,3 +436,71 @@ strong { font-weight: 700; }
 .slides.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .slides img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 1px 0 var(--line); }
 @media (max-width: 720px) { .slides.two { grid-template-columns: 1fr; } }
+
+/* Foto do header: camada de cor pintada por cima do preto e branco */
+.photo-stack .paint { filter: none; box-shadow: none; cursor: crosshair; touch-action: pan-y; }
+.photo-stack.shake { animation: shake .5s cubic-bezier(.36,.07,.19,.97); }
+@keyframes shake {
+  10%, 90% { transform: translate(-2px, 1px) rotate(-.5deg); }
+  20%, 80% { transform: translate(4px, -2px) rotate(.8deg); }
+  30%, 50%, 70% { transform: translate(-6px, 2px) rotate(-1.2deg); }
+  40%, 60% { transform: translate(6px, -1px) rotate(1.2deg); }
+}
+@media (prefers-reduced-motion: reduce) { .photo-stack.shake { animation: none; } }
+
+/* ============ Menu: links visíveis no topo, botão MENU ao rolar ============ */
+.site-header { position: relative; }
+.menu-btn { transition: opacity .25s ease, transform .25s ease; }
+@media (min-width: 721px) {
+  body:not(.scrolled) .menu-btn { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+  body:not(.scrolled) .nav {
+    display: flex; position: absolute; top: 50%; right: var(--pad); transform: translateY(-50%);
+    flex-direction: row; gap: clamp(20px, 2.6vw, 40px);
+    background: none; box-shadow: none; padding: 0; min-width: 0; border-radius: 0; z-index: 5;
+  }
+  body:not(.scrolled) .nav a { font-size: .8125rem; }
+  body:not(.scrolled) .nav a::after { background: currentColor; }
+  /* sobre o vermelho do topo da home, os links ficam claros */
+  body:not(.scrolled) .hero .nav a { color: #EDEAE2; }
+}
+
+/* Números e alcance dentro dos cases */
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.stats div { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+.stats div:nth-child(odd) { padding-right: 20px; }
+.stats div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+.stats strong { font-weight: 700; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1; letter-spacing: -.01em; }
+.stats span { color: var(--muted); font-size: .9375rem; }
+.reach { display: grid; gap: 8px; margin: 8px 0; }
+.reach-title { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8125rem; margin-bottom: 6px; }
+.reach-row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 4em; align-items: center; gap: 12px; font-size: .9375rem; }
+.reach-track { height: 10px; background: rgba(0,0,0,.08); border-radius: 99px; overflow: hidden; }
+.reach-bar { display: block; height: 100%; background: #F80615; border-radius: 99px; }
+.reach-val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reach-note { color: var(--muted); font-size: .8125rem; margin-top: 4px; }
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr; }
+  .stats div:nth-child(even) { padding-left: 0; border-left: 0; }
+  .reach-row { grid-template-columns: 7.5em minmax(0, 1fr) 3.6em; font-size: .875rem; }
+}
+
+/* Convite para interagir com a foto do header */
+.photo-hint {
+  position: absolute; z-index: 4; top: -14px; right: -18px;
+  background: #EDEAE2; color: #000; border-radius: 999px; padding: 8px 14px;
+  font: 700 .6875rem/1 "DM Sans", sans-serif; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap;
+  transform: rotate(6deg); box-shadow: 0 6px 16px rgba(60,0,4,.25); pointer-events: none;
+  opacity: 0; animation: hint-in .5s ease 1.4s forwards, hint-bob 2.4s ease-in-out 2s infinite;
+  transition: opacity .3s ease;
+}
+.photo-hint .h-touch { display: none; }
+@media (hover: none) { .photo-hint .h-desk { display: none; } .photo-hint .h-touch { display: inline; } }
+.photo-hint.gone { opacity: 0 !important; animation: none; }
+@keyframes hint-in { to { opacity: 1; } }
+@keyframes hint-bob { 0%, 100% { transform: rotate(6deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-4px); } }
+.photo-stack.nudge { animation: nudge .6s ease; }
+@keyframes nudge {
+  20% { transform: rotate(-1.5deg); } 40% { transform: rotate(1.5deg); }
+  60% { transform: rotate(-1deg); } 80% { transform: rotate(.6deg); } 100% { transform: rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) { .photo-hint { animation: hint-in .01s 0s forwards; } .photo-stack.nudge { animation: none; } }

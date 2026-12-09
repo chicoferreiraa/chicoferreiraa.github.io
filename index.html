@@ -35,6 +35,8 @@
       <img class="p p1" src="assets/foto.jpg" alt="" aria-hidden="true">
       <img class="p p2" src="assets/foto.jpg" alt="" aria-hidden="true">
       <img class="p p3" src="assets/foto.jpg" alt="Foto de Chico Ferreira">
+      <canvas class="p p3 paint" aria-hidden="true"></canvas>
+      <span class="photo-hint" aria-hidden="true"><span class="h-desk">Passe o mouse ou clique</span><span class="h-touch">Toque na foto</span> ✦</span>
     </div>
     <p class="hero-line">Projeto produtos a partir de pesquisa e uso IA para ir mais rápido, sem abrir mão da qualidade.</p>
     </div>
@@ -232,5 +234,142 @@
     }
   }
   </script>
+  <script>
+  {
+    // Foto do header: passar o mouse (ou o dedo) pinta a foto com a cor original,
+    // como um pincel; clicar faz a foto tremer e pinta a foto inteira; a cor vai sumindo e o preto e branco volta.
+    const stack = document.querySelector('.photo-stack');
+    const cv = stack.querySelector('.paint');
+    const ctx = cv.getContext('2d');
+    const mask = document.createElement('canvas');
+    const mctx = mask.getContext('2d');
+    const img = new Image();
+    img.src = 'assets/foto.jpg';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, dpr = 1, last = null, full = false, raf = null;
+
+    function size() {
+      dpr = window.devicePixelRatio || 1;
+      W = cv.clientWidth; H = cv.clientHeight;
+      if (cv.width === Math.round(W * dpr) && cv.height === Math.round(H * dpr)) { render(); return; } // mesmo tamanho: não mexe na pintura
+      const keep = document.createElement('canvas'); keep.width = mask.width; keep.height = mask.height;
+      if (mask.width) keep.getContext('2d').drawImage(mask, 0, 0);
+      cv.width = mask.width = Math.round(W * dpr); cv.height = mask.height = Math.round(H * dpr);
+      if (keep.width) mctx.drawImage(keep, 0, 0, mask.width, mask.height);
+      render();
+    }
+    function render() {
+      if (!img.complete || !W) return;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.drawImage(mask, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    // A cor pintada vai sumindo aos poucos e o preto e branco volta
+    let fading = false, lastPaint = 0, hold = 0;
+    function fadeLoop(t) {
+      const idle = t - lastPaint;
+      if (idle > hold) {
+        mctx.save();
+        mctx.globalCompositeOperation = 'destination-out';
+        mctx.fillStyle = 'rgba(0,0,0,' + (reduce ? 1 : 0.045) + ')';
+        mctx.fillRect(0, 0, mask.width, mask.height);
+        mctx.restore();
+      }
+      render();
+      if (idle < hold + 2600) requestAnimationFrame(fadeLoop); else { mctx.clearRect(0, 0, mask.width, mask.height); render(); fading = false; }
+    }
+    function queue() {
+      lastPaint = performance.now();
+      if (!fading) { fading = true; requestAnimationFrame(fadeLoop); }
+    }
+
+    // Pincelada: vários "pelos" pequenos e macios em volta do ponto
+    function dab(x, y, r) {
+      mctx.save();
+      mctx.filter = 'blur(' + (r * 0.22 * dpr) + 'px)';
+      mctx.fillStyle = '#000';
+      for (let k = 0; k < 7; k++) {
+        const a = Math.random() * Math.PI * 2, d = Math.random() * r * 0.6;
+        mctx.globalAlpha = 0.75 + Math.random() * 0.25;
+        mctx.beginPath();
+        mctx.arc((x + Math.cos(a) * d) * dpr, (y + Math.sin(a) * d) * dpr, r * (0.45 + Math.random() * 0.4) * dpr, 0, Math.PI * 2);
+        mctx.fill();
+      }
+      mctx.restore();
+    }
+    function stroke(x, y) {
+      const r = Math.max(W, 120) * 0.09;
+      if (last) {
+        const dx = x - last.x, dy = y - last.y, steps = Math.max(1, Math.hypot(dx, dy) / (r * 0.35));
+        for (let i = 1; i <= steps; i++) dab(last.x + dx * i / steps, last.y + dy * i / steps, r);
+      } else dab(x, y, r);
+      last = { x, y };
+      queue();
+    }
+    function point(e) { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * (W / b.width), (e.clientY - b.top) * (H / b.height)]; }
+
+    cv.addEventListener('pointermove', e => { hold = 120; const [x, y] = point(e); stroke(x, y); });
+    cv.addEventListener('pointerleave', () => { last = null; });
+    cv.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { last = null; } });
+
+    // Clique: treme e pinta tudo (ou volta para o preto e branco)
+    function shake() {
+      if (reduce) return;
+      stack.classList.remove('shake'); void stack.offsetWidth; stack.classList.add('shake');
+    }
+    function fillFrom(x, y) {
+      const start = performance.now(), dur = reduce ? 1 : 650, maxR = Math.hypot(W, H);
+      (function grow(t) {
+        const p = Math.max(0, Math.min(1, (t - start) / dur));
+        const r = maxR * (0.15 + 0.85 * (1 - Math.pow(1 - p, 3)));
+        for (let k = 0; k < 10; k++) {
+          const a = Math.random() * Math.PI * 2;
+          dab(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.55);
+        }
+        dab(x, y, r * 0.7);
+        queue();
+        if (p < 1) requestAnimationFrame(grow);
+        else { mctx.globalAlpha = 1; mctx.fillRect(0, 0, mask.width, mask.height); queue(); }
+      })(start);
+    }
+    function clearPaint() {
+      const start = performance.now(), dur = reduce ? 1 : 450;
+      const snap = document.createElement('canvas'); snap.width = mask.width; snap.height = mask.height;
+      snap.getContext('2d').drawImage(mask, 0, 0);
+      (function fade(t) {
+        const p = Math.max(0, Math.min(1, (t - start) / dur));
+        mctx.clearRect(0, 0, mask.width, mask.height);
+        mctx.globalAlpha = 1 - p; mctx.drawImage(snap, 0, 0); mctx.globalAlpha = 1;
+        render();
+        if (p < 1) requestAnimationFrame(fade);
+      })(start);
+    }
+    cv.addEventListener('click', e => {
+      shake();
+      const [x, y] = point(e);
+      last = null;
+      hold = 900; // no clique a foto fica colorida um pouco mais antes de voltar
+      fillFrom(x, y);
+    });
+
+    // Convite: a foto treme de leve de tempos em tempos até a pessoa interagir
+    const hint = stack.querySelector('.photo-hint');
+    let touched = false;
+    function done() { if (touched) return; touched = true; clearInterval(nudge); hint && hint.classList.add('gone'); }
+    cv.addEventListener('pointerenter', done);
+    cv.addEventListener('pointerdown', done);
+    const nudge = reduce ? null : setInterval(() => {
+      if (touched || document.hidden || window.scrollY > innerHeight * 0.6) return;
+      stack.classList.remove('nudge'); void stack.offsetWidth; stack.classList.add('nudge');
+    }, 5000);
+
+    img.onload = size;
+    new ResizeObserver(size).observe(cv);
+  }
+  </script>
+  <script src="menu.js"></script>
 </body>
 </html>

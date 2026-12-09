@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <style>
     /* Abertura */
-    .about-intro { padding: 24px var(--pad) 96px; max-width: calc(1100px + 2 * var(--pad) + var(--menu-space)); padding-right: calc(var(--pad) + var(--menu-space)); }
+    .about-intro { padding: 24px var(--pad) 64px; max-width: calc(1100px + 2 * var(--pad) + var(--menu-space)); padding-right: calc(var(--pad) + var(--menu-space)); }
     .about-title { font-size: clamp(4.5rem, 13vw, 11rem); }
     .about-lead { font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.45; max-width: 36ch; margin-top: 28px; }
     .about-lead + .about-lead { font-size: 1.0625rem; max-width: 58ch; color: var(--muted); margin-top: 20px; }
@@ -20,6 +20,18 @@
     .pill-dark { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #000; color: #EDEAE2;
       font: 700 .8125rem/1 "DM Sans", sans-serif; text-transform: uppercase; letter-spacing: .1em; transition: background .2s; }
     .pill-dark:hover, .pill-dark:focus-visible { background: #F80615; }
+    /* Formação, cursos e competências */
+    .extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 56px; padding: 88px var(--pad) 104px; border-top: 1px solid var(--line); }
+    .extra-col.wide { grid-column: 1 / -1; }
+    .extra-h { font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .875rem; padding-bottom: 12px; border-bottom: 1px solid #000; margin-bottom: 8px; }
+    .extra-list { list-style: none; }
+    .extra-list li { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.0625rem; }
+    .extra-list span { color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .chips span { border: 1.5px solid #000; border-radius: 999px; padding: 10px 18px; font-size: .9375rem; }
+    @media (max-width: 820px) { .extra { grid-template-columns: 1fr; padding: 64px var(--pad) 80px; } }
+    .skills-top { padding: 0 var(--pad) 72px; max-width: calc(1100px + 2 * var(--pad) + var(--menu-space)); padding-right: calc(var(--pad) + var(--menu-space)); }
+    @media (max-width: 820px) { .skills-top { padding-right: var(--pad); padding-bottom: 56px; } }
     /* Linha do tempo: nome da empresa fixo à esquerda, que rola para a próxima */
     .timeline {
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -109,6 +121,13 @@
     <p class="about-lead">Projeto produtos a partir de pesquisa e uso IA para ir mais rápido, sem abrir mão da qualidade.</p>
     <p class="about-lead">Sou designer desde 2017. Comecei em agências, como designer e diretor de arte, criando campanhas, KVs e motion. Depois passei pela Natura, pelo iFood e pela Voa Health, onde fui do design gráfico às LPs, aos design systems e às ferramentas internas construídas com IA.</p>
     <p class="about-cta"><a class="pill-dark" href="assets/curriculo-chico-ferreira.pdf" download="Curriculo Chico Ferreira.pdf">Baixar currículo (PDF) ↓</a></p>
+  </section>
+
+  <section class="skills-top" aria-label="Competências">
+    <h2 class="extra-h">Competências</h2>
+    <div class="chips">
+        <span>UI design (web e mobile)</span><span>Landing pages e conversão</span><span>Design system no Figma</span><span>Prototipação em HTML com IA</span><span>Framer</span><span>Identidade visual e rebranding</span><span>Direção de arte e KV</span><span>Motion design</span><span>IA generativa com direção de marca</span><span>Automação de fluxos criativos</span>
+      </div>
   </section>
 
   <section class="timeline" aria-label="Experiência profissional">
@@ -222,6 +241,23 @@
           </div>
         </article>
 
+    </div>
+  </section>
+
+  <section class="extra" aria-label="Formação e cursos">
+    <div class="extra-col">
+      <h2 class="extra-h">Formação</h2>
+      <ul class="extra-list">
+        <li><strong>Design Gráfico</strong><span>Centro Universitário Belas Artes · 2014 – 2017</span></li>
+      </ul>
+    </div>
+    <div class="extra-col">
+      <h2 class="extra-h">Cursos</h2>
+      <ul class="extra-list">
+        <li><strong>Expressando Marcas em Interfaces</strong><span>Aprender Design · out. – dez. 2026</span></li>
+        <li><strong>Design Visual para Produtos Digitais</strong><span>Aprender Design · ago. 2025</span></li>
+        <li><strong>Design UX/UI</strong><span>Coderhouse · abr. 2025</span></li>
+      </ul>
     </div>
   </section>
 
@@ -362,5 +398,6 @@
     }
   }
   </script>
+  <script src="menu.js"></script>
 </body>
 </html>

@@ -44,6 +44,8 @@
     .item.square { width: clamp(240px, 28vw, 400px); }
     .item.poster .frame { aspect-ratio: 1 / 1.414; }
     .item.poster { width: clamp(200px, 20vw, 290px); }
+    .item.story .frame { aspect-ratio: 9 / 16; background: #111; }
+    .item.story { width: clamp(200px, 19vw, 280px); }
     .item .frame img, .item .frame video { width: 100%; height: 100%; object-fit: cover; }
     .item .empty {
       width: 100%; height: 100%; display: grid; place-items: center; text-align: center;
@@ -132,13 +134,20 @@
     const IA = (n, title, wide = true) => ({ src: `assets/playground/ia-voa-${n}.jpg`, title, meta: 'Voa Health · 2026 · IA generativa', wide });
     const PC = (src, title, meta) => ({ src: `assets/playground/${src}.jpg`, title, meta, square: true });
     const THEMES = [
-      { id: 'ia', title: 'IA generativa', desc: 'Fotos geradas com IA para a Voa Health, sempre com o roxo da marca nas roupas, para campanhas e peças.', items: [
+      { id: 'ia', title: 'IA generativa', desc: 'Fotos e vídeos gerados com IA para a Voa Health, sempre com o roxo da marca, para campanhas e peças.', items: [
+        { src: 'assets/playground/ia-mes-do-medico.mp4', title: 'Mês do Médico, vídeo para stories', meta: 'Voa Health · 2026 · vídeo com IA generativa', story: true, controls: true },
         IA(1, 'Médico analisando o atendimento'),
         IA(2, 'Leitura do resumo da consulta', false),
         IA(3, 'Jovens médicos'),
         IA(4, 'Fim de plantão'),
         IA(5, 'Médica no consultório'),
         IA(6, 'Médica e paciente'),
+      ] },
+      { id: 'ifood', title: 'Campanhas iFood', desc: 'Ads, motions de apresentação de resultados e ações de rua para o iFood e marcas parceiras.', items: [
+        { src: 'assets/playground/ads-ifood-beneficios-woba.jpg', title: 'Criativo de ads, Só em julho', meta: 'iFood Benefícios × Woba · 2023', square: true },
+        { src: 'assets/playground/motion-ifb-pitch.mp4', title: 'Motion de apresentação de resultados', meta: 'iFood Benefícios', wide: true, controls: true },
+        { src: 'assets/playground/motion-tramontina.mp4', title: 'Motion de apresentação de resultados', meta: 'iFood × Tramontina', wide: true, controls: true },
+        { src: 'assets/playground/truck-pede-ifood-ja.jpg', title: 'Campanha Truck, Pede iFood já!', meta: 'Ajudei a estruturar com o time de marketing', poster: true },
       ] },
       { id: 'motion', title: 'Motion', desc: 'Animações de marca, peças e campanhas.', items: [] },
       { id: 'pecas', title: 'Peças', desc: 'Social, pôsteres e campanhas para marcas e artistas.', items: [
@@ -163,12 +172,12 @@
 
     const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const media = it => /\.(mp4|webm)$/i.test(it.src)
-      ? `<video src="${esc(it.src)}" muted loop playsinline preload="metadata"></video>`
+      ? `<video src="${esc(it.src)}" muted loop playsinline preload="metadata"${it.controls ? ' controls' : ''}></video>`
       : `<img src="${esc(it.src)}" alt="${esc(it.title || '')}" loading="lazy">`;
 
     document.getElementById('themes').innerHTML = THEMES.map(t => {
       const filled = t.items.map(it => `
-        <article class="item${it.wide ? ' wide' : ''}${it.square ? ' square' : ''}${it.poster ? ' poster' : ''}">
+        <article class="item${it.wide ? ' wide' : ''}${it.square ? ' square' : ''}${it.poster ? ' poster' : ''}${it.story ? ' story' : ''}">
           <div class="frame">${media(it)}</div>
           <h3>${esc(it.title || '')}</h3>
           <p>${esc(it.meta || '')}</p>
@@ -264,5 +273,6 @@
     }
   }
   </script>
+  <script src="menu.js"></script>
 </body>
 </html>
