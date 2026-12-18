@@ -504,3 +504,29 @@ strong { font-weight: 700; }
   60% { transform: rotate(-1deg); } 80% { transform: rotate(.6deg); } 100% { transform: rotate(0); }
 }
 @media (prefers-reduced-motion: reduce) { .photo-hint { animation: hint-in .01s 0s forwards; } .photo-stack.nudge { animation: none; } }
+
+/* Key visual: carrossel de peças no início do case */
+.kv { padding: 72px 0; border-bottom: 1px solid var(--line); }
+.kv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
+.kv-head h2 { font-size: 0.875rem; }
+.kv-head p { color: var(--muted); max-width: 52ch; margin-top: 10px; font-size: 1.0625rem; }
+.kv-arrows { display: flex; gap: 10px; flex: none; }
+.kv-arrow {
+  width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #000; background: none; color: #000;
+  font: 700 1.125rem/1 "DM Sans", sans-serif; cursor: pointer; transition: background .2s, color .2s;
+}
+.kv-arrow:hover, .kv-arrow:focus-visible { background: #000; color: var(--bg); }
+.kv-arrow:disabled { opacity: .3; cursor: default; background: none; color: #000; }
+.kv-track {
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding-bottom: 8px; scrollbar-width: none; align-items: flex-start;
+}
+.kv-track::-webkit-scrollbar { display: none; }
+.kv-item { flex: none; margin: 0; scroll-snap-align: start; }
+.kv-item img { display: block; height: clamp(300px, 56vh, 560px); width: auto; border-radius: 6px; background: #0B0B10; }
+.kv-item figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 12px; }
+@media (max-width: 720px) {
+  .kv { padding: 48px 0; }
+  .kv-arrows { display: none; }
+  .kv-item img { height: 62vw; max-height: 420px; }
+}

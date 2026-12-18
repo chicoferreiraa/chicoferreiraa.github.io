@@ -48,6 +48,28 @@
       </div>
     </section>
 
+
+    <section class="kv" aria-label="Key visual">
+      <div class="kv-head">
+        <div>
+          <h2>Key visual</h2>
+          <p>O conceito que guiou a campanha: código em ASCII, roxo da Voa e um cupom que leva a oferta para qualquer formato.</p>
+        </div>
+        <div class="kv-arrows">
+          <button class="kv-arrow kv-prev" type="button" aria-label="Peça anterior">←</button>
+          <button class="kv-arrow kv-next" type="button" aria-label="Próxima peça">→</button>
+        </div>
+      </div>
+      <div class="kv-track" tabindex="0" aria-label="Carrossel de peças do key visual">
+        <figure class="kv-item"><img src="assets/bf-kv/01-black-da-voa.jpg" width="1080" height="1350" alt="Post de feed com o título da campanha" loading="lazy"><figcaption>Feed 4:5</figcaption></figure>
+        <figure class="kv-item"><img src="assets/bf-kv/02-oferta-feed.jpg" width="1080" height="1350" alt="Post de feed com o cupom da oferta" loading="lazy"><figcaption>Feed 4:5</figcaption></figure>
+        <figure class="kv-item"><img src="assets/bf-kv/03-pmax-quadrado.jpg" width="1200" height="1200" alt="Anúncio Performance Max" loading="lazy"><figcaption>Quadrado 1:1</figcaption></figure>
+        <figure class="kv-item"><img src="assets/bf-kv/04-banner-oferta.jpg" width="1800" height="1013" alt="Banner com a oferta do plano anual" loading="lazy"><figcaption>Banner 16:9</figcaption></figure>
+        <figure class="kv-item"><img src="assets/bf-kv/05-banner-consultorio.jpg" width="1800" height="1013" alt="Banner com a pergunta da campanha" loading="lazy"><figcaption>Banner 16:9</figcaption></figure>
+        <figure class="kv-item"><img src="assets/bf-kv/06-story.jpg" width="1012" height="1800" alt="Story da campanha" loading="lazy"><figcaption>Story 9:16</figcaption></figure>
+      </div>
+    </section>
+
     <section class="section">
       <h2>O contexto</h2>
       <div class="body">
@@ -163,6 +185,19 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.querySelectorAll('video').forEach(v => { v.autoplay = false; v.pause(); });
     }
+  </script>
+    <script>
+    (() => {
+      const track = document.querySelector('.kv-track'); if (!track) return;
+      const prev = document.querySelector('.kv-prev'), next = document.querySelector('.kv-next');
+      const step = d => { const it = track.querySelector('.kv-item'); track.scrollBy({ left: d * (it ? it.getBoundingClientRect().width + 20 : 400), behavior: 'smooth' }); };
+      const update = () => { prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2; };
+      prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+      track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+      track.addEventListener('scroll', update, { passive: true });
+      track.querySelectorAll('img').forEach(i => i.addEventListener('load', update));
+      new ResizeObserver(update).observe(track); update();
+    })();
   </script>
   <script src="menu.js"></script>
 </body>
